@@ -10,11 +10,77 @@
 // execution. This module is where the boundary is declared; security.js
 // enforces it.
 
-// Overridable so the shell can be pointed at a dev server or staging without
-// editing source. Production builds never set it. A trailing slash would make
-// every origin comparison below fail (URL.origin never has one), so it is
-// normalised away here at the edge rather than at each call site.
-const APP_ORIGIN = (process.env.TAIFA_APP_ORIGIN || 'https://mail.govconnect.ke').replace(/\/+$/, '');
+const DEFAULT_APP_ORIGIN = 'https://mail.govconnect.ke';
+const LOOPBACK_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]']);
+
+// TAIFA_APP_ORIGIN points a development run (npm run dev / npm start from a
+// checkout) at a dev server or staging without editing source.
+//
+// A packaged app ignores it: the origin is the security boundary (see
+// ALLOWED_NAV_ORIGINS below), so an environment variable on a user's machine
+// must not be able to move an installed app to another site.
+//
+// In development the value must be an origin and nothing else: https, or http
+// on a loopback host, with no path, query, fragment or credentials. Anything
+// else is an error, not a silent fallback: a value like "mail.example.org"
+// (no scheme) used to leave every origin comparison failing and the window
+// blank with no message. A trailing slash is still accepted and normalised
+// away, because URL.origin never has one and every comparison below uses it.
+function resolveAppOrigin(raw, { packaged = false } = {}) {
+  if (raw === undefined || raw === null || String(raw).trim() === '') {
+    return { origin: DEFAULT_APP_ORIGIN, warning: null };
+  }
+  if (packaged) {
+    return {
+      origin: DEFAULT_APP_ORIGIN,
+      warning: `TAIFA_APP_ORIGIN is ignored in packaged builds; using ${DEFAULT_APP_ORIGIN}.`,
+    };
+  }
+  const value = String(raw).trim();
+  const examples = 'Use an origin such as https://staging.mail.govconnect.ke or http://localhost:5173.';
+  let url;
+  try {
+    url = new URL(value.replace(/\/+$/, ''));
+  } catch (_) {
+    throw new Error(`TAIFA_APP_ORIGIN is not a valid URL: "${value}". ${examples}`);
+  }
+  const loopback = LOOPBACK_HOSTS.has(url.hostname);
+  if (url.protocol !== 'https:' && !(url.protocol === 'http:' && loopback)) {
+    throw new Error(`TAIFA_APP_ORIGIN must use https (or http on localhost, 127.0.0.1 or [::1]): "${value}". ${examples}`);
+  }
+  if (url.username || url.password) {
+    throw new Error(`TAIFA_APP_ORIGIN must not contain credentials: "${value}".`);
+  }
+  if (url.pathname !== '/' || url.search || url.hash) {
+    throw new Error(`TAIFA_APP_ORIGIN must be an origin with no path, query or fragment: "${value}". ${examples}`);
+  }
+  return { origin: url.origin, warning: null };
+}
+
+// Under Electron, require('electron') is the API object; under plain node (the
+// unit tests) it is the path to the binary, so there is no app and nothing is
+// packaged.
+function isPackagedApp() {
+  try {
+    const electron = require('electron');
+    return Boolean(electron && typeof electron === 'object' && electron.app && electron.app.isPackaged);
+  } catch (_) {
+    return false;
+  }
+}
+
+function loadAppOrigin() {
+  try {
+    const { origin, warning } = resolveAppOrigin(process.env.TAIFA_APP_ORIGIN, { packaged: isPackagedApp() });
+    if (warning) console.warn(warning);
+    return origin;
+  } catch (err) {
+    console.error(err.message);
+    process.exit(1);
+  }
+}
+
+const APP_ORIGIN = loadAppOrigin();
 const APP_URL = APP_ORIGIN + '/';
 
 // The mailbox host only, deliberately NOT the apex govconnect.ke.
@@ -95,6 +161,7 @@ function isExternallyOpenable(url) {
 module.exports = {
   APP_ORIGIN,
   APP_URL,
+  DEFAULT_APP_ORIGIN,
   ALLOWED_NAV_ORIGINS,
   ALLOWED_PERMISSIONS,
   THEME_BG,
@@ -102,4 +169,5 @@ module.exports = {
   isAllowedNav,
   isBackendPath,
   isExternallyOpenable,
+  resolveAppOrigin,
 };
