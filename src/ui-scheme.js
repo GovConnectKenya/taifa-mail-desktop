@@ -31,6 +31,7 @@ const PAGES = Object.freeze({
   'tray/icons/edit.svg': 'tray/icons/edit.svg',
   'tray/icons/setting.svg': 'tray/icons/setting.svg',
   'shell/offline.html': 'shell/offline.html',
+  'shell/signin.html': 'shell/signin.html',
   // The find bar (src/find), shown over a mail window by find.js.
   'find/find.html': 'find/find.html',
   'find/icons/arrow-up3.svg': 'find/icons/arrow-up3.svg',

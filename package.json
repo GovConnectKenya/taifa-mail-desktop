@@ -45,6 +45,12 @@
         "schemes": [
           "mailto"
         ]
+      },
+      {
+        "name": "Taifa One Sign-In",
+        "schemes": [
+          "ke.govconnect.taifamail.one"
+        ]
       }
     ],
     "publish": [
@@ -115,7 +121,7 @@
         "Name": "Taifa Mail",
         "Comment": "Taifa Mail desktop",
         "StartupWMClass": "taifa-mail",
-        "MimeType": "x-scheme-handler/mailto;",
+        "MimeType": "x-scheme-handler/mailto;x-scheme-handler/ke.govconnect.taifamail.one;",
         "Categories": "Network;Email;"
       }
     },

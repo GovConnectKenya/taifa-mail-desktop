@@ -182,7 +182,34 @@ function buildMenuTemplate(ctx, act) {
     ],
   };
 
-  return [...(isMac ? [appMenu] : []), fileMenu, editMenu, viewMenu, mailboxMenu, messageMenu, windowMenu, helpMenu];
+  const accountMenu = [];
+  const one = ctx.one;
+  if (one?.phase === 'browser') {
+    accountMenu.push(item('one-cancel', 'Cancel Taifa One Sign-In', null));
+  }
+  if (one?.phase === 'idle' && p && !ready && one.options.length) {
+    accountMenu.push({
+      label: 'Continue with Taifa One',
+      submenu: one.options.map((org) => item('one-institution:' + org.id, org.name, null)),
+    });
+  }
+  if (one?.phase === 'idle' && ready && one.context?.organization) {
+    const current = one.context.organization;
+    const choices = one.context.organizations.filter((org) => org.id !== current.id);
+    accountMenu.push(item('one-current', 'Current institution: ' + current.name, null, false));
+    if (choices.length) {
+      accountMenu.push({
+        label: 'Switch Institution',
+        submenu: choices.map((org) => item('one-institution:' + org.id, org.name, null, quiet && !p.composer)),
+      });
+    }
+  }
+
+  return [
+    ...(isMac ? [appMenu] : []), fileMenu, editMenu, viewMenu, mailboxMenu, messageMenu,
+    ...(accountMenu.length ? [{ label: 'Account', submenu: accountMenu }] : []),
+    windowMenu, helpMenu,
+  ];
 }
 
 // The parts of a template that decide whether the built menu must change: ids,

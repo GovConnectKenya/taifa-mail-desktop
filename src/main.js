@@ -55,6 +55,7 @@ const { APP_ORIGIN, APP_URL, THEME_BG, THEME_COOKIE } = require('./config');
 const { harden, installSessionHandlers, openExternally, setAppWindowOpener } = require('./security');
 const { installBundle, uninstallBundle, bundleInfo } = require('./bundle');
 const { mailtoToRoute } = require('./mailto');
+const { ONE_SCHEME, OneDesktopMail, OneDesktopFlow } = require('./one-native');
 const { createNotificationState, detect: detectNotificationState, settingsTarget, linuxGuidance, permissionOverrideScript, createSettingsGate, DOCS_URL } = require('./notify-state');
 const { createFallback, fallbackBody, fallbackPlan, pickNew } = require('./notify-fallback');
 const { formatLine, appendLine } = require('./notify-log');
@@ -101,6 +102,10 @@ let currentTheme = 'light';
 // link): opened as soon as the webmail has loaded.
 let pendingRoute = null;
 let appLoaded = false;
+let oneFlow = null;
+let oneConfig = [];
+let oneContext = null;
+let oneContextGeneration = 0;
 // TAIFA_TIMING=1 prints launch to ready-to-show and to first load.
 const TIMING = process.env.TAIFA_TIMING === '1';
 
@@ -238,7 +243,10 @@ function wireMailWindow(w) {
   const wc = w.webContents;
   const wcId = wc.id;
   for (const ev of ['focus', 'blur', 'show', 'hide', 'minimize', 'restore']) w.on(ev, () => syncAudioMute(w));
-  w.on('focus', () => scheduleMenuRefresh());
+  w.on('focus', () => {
+    scheduleMenuRefresh();
+    if (w === win && signedIn) void refreshOneContext();
+  });
   wc.on('dom-ready', () => applyPageShim(w));
   wc.on('dom-ready', () => applyPermissionOverride(w));
   wc.on('console-message', (event, ...rest) => {
@@ -623,7 +631,10 @@ function handlePageMarker(w, message) {
     syncMessageTitle(w);
     scheduleMenuRefresh();
     if (w === win) {
-      onSignInState(pageStates.get(w.webContents.id).signedIn);
+      const nextSignedIn = pageStates.get(w.webContents.id).signedIn;
+      const changed = nextSignedIn !== signedIn;
+      onSignInState(nextSignedIn);
+      if (changed) void refreshOneContext();
       pushTrayState();
       updateTrayTooltip();
     }
@@ -1545,10 +1556,62 @@ function menuPageState() {
   return pageStates.get(w.webContents.id) || null;
 }
 
+async function refreshOneContext() {
+  if (!oneFlow) return;
+  const generation = ++oneContextGeneration;
+  const context = signedIn && oneFlow.phase === 'idle'
+    ? await oneFlow.mail.context().catch(() => null)
+    : null;
+  if (generation === oneContextGeneration) {
+    oneContext = context;
+    scheduleMenuRefresh();
+  }
+}
+
+async function prepareOneWindow() {
+  if (!win || win.isDestroyed()) throw Error('Taifa Mail is closed.');
+  if ([...pageStates.values()].some((state) => state.composer || state.modal)) {
+    throw Error('Close open drafts before switching institutions.');
+  }
+  oneContextGeneration += 1;
+  oneContext = null;
+  for (const window of mailWindows) {
+    if (window !== win && !window.isDestroyed()) window.destroy();
+  }
+  pendingRoute = null;
+  pageStates.clear();
+  onSignInState(false);
+  unreadCount = 0;
+  badge.set(0);
+  pushTrayState();
+  updateTrayTooltip();
+  for (const folder of Object.keys(folderHashes)) {
+    if (folder !== 'Inbox') delete folderHashes[folder];
+  }
+  await win.loadURL(uiUrl('shell/signin.html'));
+}
+
+function finishOneWindow() {
+  if (win && !win.isDestroyed()) {
+    loadApp();
+    showWindow();
+  }
+}
+
+function receiveOneLink(url) {
+  if (typeof url !== 'string' || !url.startsWith(ONE_SCHEME + ':')) return false;
+  if (oneFlow) void oneFlow.receive(url);
+  return true;
+}
+
 function refreshMenu() {
   menuTimer = null;
   const template = buildMenuTemplate(
-    { platform: process.platform, isPackaged: app.isPackaged, page: menuPageState(), spellcheck: prefs.get('spellcheck') !== false },
+    {
+      platform: process.platform, isPackaged: app.isPackaged, page: menuPageState(),
+      spellcheck: prefs.get('spellcheck') !== false,
+      one: oneFlow && { phase: oneFlow.phase, context: oneContext, options: oneConfig },
+    },
     (id, info) => runMenuAction(id, info),
   );
   const sig = menuSignature(template);
@@ -1593,6 +1656,16 @@ async function runMenuAction(id, info = {}) {
       w.focus();
     }
   };
+  if (id.startsWith('one-institution:')) {
+    if (!oneFlow || oneFlow.phase !== 'idle') return;
+    const organizationId = id.slice('one-institution:'.length);
+    const switching = Boolean(oneContext?.organization);
+    const available = switching ? oneContext.organizations : oneConfig;
+    if (available.some((row) => row.id === organizationId && row.id !== oneContext?.organization?.id)) {
+      await oneFlow.start(organizationId, switching);
+    }
+    return;
+  }
   if (id.startsWith('folder:')) {
     surface();
     const name = id.slice('folder:'.length);
@@ -1623,6 +1696,7 @@ async function runMenuAction(id, info = {}) {
     return;
   }
   switch (id) {
+    case 'one-cancel': oneFlow?.cancel(); return;
     case 'about': showAbout(); return;
     case 'settings': openRoute('/settings', w); return;
     case 'check-updates': checkForUpdatesUi(); return;
@@ -1819,6 +1893,7 @@ app.on('web-contents-created', (_e, wc) => harden(wc));
 // A second launch carries its arguments here, including a mailto: link on
 // Windows and Linux (macOS delivers those through open-url instead).
 app.on('second-instance', (_e, argv) => {
+  if (argv.some(receiveOneLink)) return;
   const link = argv.find((a) => /^mailto:/i.test(a));
   if (link) openMailto(link);
   else showWindow();
@@ -1828,6 +1903,10 @@ app.on('second-instance', (_e, argv) => {
 // start, so it is registered at the top level and parks the route until the
 // webmail has loaded.
 app.on('open-url', (e, url) => {
+  if (receiveOneLink(url)) {
+    e.preventDefault();
+    return;
+  }
   if (!/^mailto:/i.test(url)) return;
   e.preventDefault();
   if (app.isReady()) openMailto(url);
@@ -1841,6 +1920,23 @@ app.on('open-url', (e, url) => {
 
 app.whenReady().then(async () => {
   const ses = session.fromPartition(PARTITION);
+  if (app.isPackaged) app.setAsDefaultProtocolClient(ONE_SCHEME);
+  oneFlow = new OneDesktopFlow({
+    mail: new OneDesktopMail(ses, APP_ORIGIN),
+    openBrowser: (url) => shell.openExternal(url),
+    prepare: prepareOneWindow,
+    complete: finishOneWindow,
+    onState: scheduleMenuRefresh,
+    onError: (message) => {
+      if (win && !win.isDestroyed()) {
+        void dialog.showMessageBox(win, { type: 'warning', title: 'Taifa One', message });
+      }
+    },
+  });
+  void oneFlow.mail.options().then((options) => {
+    oneConfig = options;
+    scheduleMenuRefresh();
+  }).catch(() => undefined);
   installUiScheme(ses, __dirname);
   installUiScheme(session.defaultSession, __dirname);
   // Read the OS notification state in the background: on macOS the verdict is in
