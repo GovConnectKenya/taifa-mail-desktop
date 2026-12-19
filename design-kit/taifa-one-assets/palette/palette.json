@@ -1,0 +1,269 @@
+{
+  "colours": [
+    {
+      "name": "Kenya green",
+      "hex": "#065506",
+      "role": "Primary green for flat marks and wordmarks",
+      "category": "Core colours",
+      "source": "identity.js"
+    },
+    {
+      "name": "Kenya red",
+      "hex": "#D01315",
+      "role": "Red details in flat marks and wordmarks",
+      "category": "Core colours",
+      "source": "identity.js"
+    },
+    {
+      "name": "Ink",
+      "hex": "#101010",
+      "role": "Headings and body text on light surfaces",
+      "category": "Core colours",
+      "source": "palette-data.js"
+    },
+    {
+      "name": "White",
+      "hex": "#FFFFFF",
+      "role": "Single-colour marks on dark surfaces",
+      "category": "Core colours",
+      "source": "identity.js"
+    },
+    {
+      "name": "Deep green",
+      "hex": "#055306",
+      "role": "Shadow in green logo gradients",
+      "category": "Core colours",
+      "source": "library.js"
+    },
+    {
+      "name": "Leaf",
+      "hex": "#0B860D",
+      "role": "Green folds in full-colour marks",
+      "category": "Core colours",
+      "source": "library.js"
+    },
+    {
+      "name": "Deep red",
+      "hex": "#8C0606",
+      "role": "Shadow in red logo gradients",
+      "category": "Core colours",
+      "source": "library.js"
+    },
+    {
+      "name": "Scarlet",
+      "hex": "#F73034",
+      "role": "Highlight in red logo gradients",
+      "category": "Core colours",
+      "source": "library.js"
+    },
+    {
+      "name": "Deep red accent",
+      "hex": "#8C1B27",
+      "role": "Alternative red accent",
+      "category": "Accent presets",
+      "source": "library.js"
+    },
+    {
+      "name": "Ochre",
+      "hex": "#B57C21",
+      "role": "Warm product accent",
+      "category": "Accent presets",
+      "source": "library.js"
+    },
+    {
+      "name": "Teal",
+      "hex": "#008779",
+      "role": "Teal product accent",
+      "category": "Accent presets",
+      "source": "library.js"
+    },
+    {
+      "name": "Blue",
+      "hex": "#316BC1",
+      "role": "Blue product accent",
+      "category": "Accent presets",
+      "source": "library.js"
+    },
+    {
+      "name": "Violet",
+      "hex": "#754DB2",
+      "role": "Violet product accent",
+      "category": "Accent presets",
+      "source": "library.js"
+    },
+    {
+      "name": "Bright green",
+      "hex": "#47E845",
+      "role": "Green lettering on dark surfaces",
+      "category": "Dark wordmarks",
+      "source": "identity.js"
+    },
+    {
+      "name": "Bright red",
+      "hex": "#FE4347",
+      "role": "Red lettering on dark surfaces",
+      "category": "Dark wordmarks",
+      "source": "identity.js"
+    },
+    {
+      "name": "Off-white",
+      "hex": "#F7FCF9",
+      "role": "Neutral lettering on dark surfaces",
+      "category": "Dark wordmarks",
+      "source": "identity.js"
+    },
+    {
+      "name": "Slate 900",
+      "hex": "#13221E",
+      "role": "Deep green neutral for secondary headings",
+      "category": "Light interface",
+      "source": "library.css"
+    },
+    {
+      "name": "Forest",
+      "hex": "#006C4C",
+      "role": "Active links and selected labels",
+      "category": "Light interface",
+      "source": "library.css"
+    },
+    {
+      "name": "Canvas",
+      "hex": "#F8F9F8",
+      "role": "Page background",
+      "category": "Light interface",
+      "source": "library.css"
+    },
+    {
+      "name": "Pale ink",
+      "hex": "#F5FAF7",
+      "role": "Primary text",
+      "category": "Dark interface",
+      "source": "library.css"
+    },
+    {
+      "name": "Mint",
+      "hex": "#66E7AC",
+      "role": "Active links and selected labels",
+      "category": "Dark interface",
+      "source": "library.css"
+    },
+    {
+      "name": "Night",
+      "hex": "#0A1814",
+      "role": "Page background",
+      "category": "Dark interface",
+      "source": "library.css"
+    }
+  ],
+  "scales": {
+    "green": {
+      "50": "#F0FCEF",
+      "100": "#D9F9D6",
+      "200": "#B2F2AB",
+      "300": "#80E879",
+      "400": "#47D441",
+      "500": "#20B51F",
+      "600": "#0B860D",
+      "700": "#096A09",
+      "800": "#065506",
+      "900": "#073F08",
+      "950": "#032404"
+    },
+    "red": {
+      "50": "#FFF2F2",
+      "100": "#FFE1E1",
+      "200": "#FFC6C6",
+      "300": "#FFA0A1",
+      "400": "#FF6A6D",
+      "500": "#F73034",
+      "600": "#D01315",
+      "700": "#AE151D",
+      "800": "#8C1B27",
+      "900": "#701724",
+      "950": "#410A13"
+    },
+    "slate": {
+      "50": "#F8F9F8",
+      "100": "#F2F5F3",
+      "200": "#E0E5E2",
+      "300": "#C9D6D0",
+      "400": "#9AABA4",
+      "500": "#75867F",
+      "600": "#54615D",
+      "700": "#3E4F49",
+      "800": "#293A34",
+      "900": "#13221E",
+      "950": "#0A1814"
+    },
+    "blue": {
+      "50": "#F0F6FF",
+      "100": "#DDEBFF",
+      "200": "#BED9FE",
+      "300": "#92BEFC",
+      "400": "#649FF5",
+      "500": "#4083E3",
+      "600": "#316BC1",
+      "700": "#23539F",
+      "800": "#1B407D",
+      "900": "#173461",
+      "950": "#0D1F3D"
+    },
+    "amber": {
+      "50": "#FFFAEB",
+      "100": "#FFF1C5",
+      "200": "#FFE28A",
+      "300": "#FFD052",
+      "400": "#FBB92B",
+      "500": "#DF991B",
+      "600": "#B57C21",
+      "700": "#895910",
+      "800": "#6C430E",
+      "900": "#543512",
+      "950": "#311D07"
+    }
+  },
+  "themes": {
+    "light": {
+      "bg": "#F8F9F8",
+      "ink": "#101010",
+      "soft": "#F2F5F3",
+      "line": "#E0E5E2",
+      "muted": "#54615D",
+      "green": "#006C4C",
+      "action": "#006B49",
+      "on-action": "#FFFFFF",
+      "action-hover": "#00563C",
+      "action-active": "#00442E",
+      "focus": "#087851",
+      "success": "#096A09",
+      "warning": "#895910",
+      "error": "#AE151D",
+      "info": "#23539F",
+      "success-bg": "#F0FCEF",
+      "warning-bg": "#FFFAEB",
+      "error-bg": "#FFF2F2",
+      "info-bg": "#F0F6FF"
+    },
+    "dark": {
+      "bg": "#0A1814",
+      "ink": "#F5FAF7",
+      "soft": "#213931",
+      "line": "#253E36",
+      "muted": "#B1C0BB",
+      "green": "#66E7AC",
+      "action": "#29D886",
+      "on-action": "#06251B",
+      "action-hover": "#5AEDA8",
+      "action-active": "#1DBF74",
+      "focus": "#70EFB3",
+      "success": "#80E879",
+      "warning": "#FFD052",
+      "error": "#FFA0A1",
+      "info": "#92BEFC",
+      "success-bg": "#032404",
+      "warning-bg": "#311D07",
+      "error-bg": "#410A13",
+      "info-bg": "#0D1F3D"
+    }
+  }
+}

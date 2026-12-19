@@ -2756,6 +2756,136 @@
     "large": "illustrations-animated/Large/Connectivity/weak-connection-animated.svg"
    }
   },
+  "confidential-letter": {
+   "category": "Correspondence",
+   "static": {
+    "small": "illustrations/Small/Correspondence/confidential-letter.svg",
+    "medium": "illustrations/Medium/Correspondence/confidential-letter.svg",
+    "large": "illustrations/Large/Correspondence/confidential-letter.svg"
+   },
+   "animated": {
+    "small": "illustrations-animated/Small/Correspondence/confidential-letter-animated.svg",
+    "medium": "illustrations-animated/Medium/Correspondence/confidential-letter-animated.svg",
+    "large": "illustrations-animated/Large/Correspondence/confidential-letter-animated.svg"
+   }
+  },
+  "dispatch-failed": {
+   "category": "Correspondence",
+   "static": {
+    "small": "illustrations/Small/Correspondence/dispatch-failed.svg",
+    "medium": "illustrations/Medium/Correspondence/dispatch-failed.svg",
+    "large": "illustrations/Large/Correspondence/dispatch-failed.svg"
+   },
+   "animated": {
+    "small": "illustrations-animated/Small/Correspondence/dispatch-failed-animated.svg",
+    "medium": "illustrations-animated/Medium/Correspondence/dispatch-failed-animated.svg",
+    "large": "illustrations-animated/Large/Correspondence/dispatch-failed-animated.svg"
+   }
+  },
+  "dispatch-letter": {
+   "category": "Correspondence",
+   "static": {
+    "small": "illustrations/Small/Correspondence/dispatch-letter.svg",
+    "medium": "illustrations/Medium/Correspondence/dispatch-letter.svg",
+    "large": "illustrations/Large/Correspondence/dispatch-letter.svg"
+   },
+   "animated": {
+    "small": "illustrations-animated/Small/Correspondence/dispatch-letter-animated.svg",
+    "medium": "illustrations-animated/Medium/Correspondence/dispatch-letter-animated.svg",
+    "large": "illustrations-animated/Large/Correspondence/dispatch-letter-animated.svg"
+   }
+  },
+  "draft-official-letter": {
+   "category": "Correspondence",
+   "static": {
+    "small": "illustrations/Small/Correspondence/draft-official-letter.svg",
+    "medium": "illustrations/Medium/Correspondence/draft-official-letter.svg",
+    "large": "illustrations/Large/Correspondence/draft-official-letter.svg"
+   },
+   "animated": {
+    "small": "illustrations-animated/Small/Correspondence/draft-official-letter-animated.svg",
+    "medium": "illustrations-animated/Medium/Correspondence/draft-official-letter-animated.svg",
+    "large": "illustrations-animated/Large/Correspondence/draft-official-letter-animated.svg"
+   }
+  },
+  "incoming-correspondence": {
+   "category": "Correspondence",
+   "static": {
+    "small": "illustrations/Small/Correspondence/incoming-correspondence.svg",
+    "medium": "illustrations/Medium/Correspondence/incoming-correspondence.svg",
+    "large": "illustrations/Large/Correspondence/incoming-correspondence.svg"
+   },
+   "animated": {
+    "small": "illustrations-animated/Small/Correspondence/incoming-correspondence-animated.svg",
+    "medium": "illustrations-animated/Medium/Correspondence/incoming-correspondence-animated.svg",
+    "large": "illustrations-animated/Large/Correspondence/incoming-correspondence-animated.svg"
+   }
+  },
+  "letter-awaiting-signature": {
+   "category": "Correspondence",
+   "static": {
+    "small": "illustrations/Small/Correspondence/letter-awaiting-signature.svg",
+    "medium": "illustrations/Medium/Correspondence/letter-awaiting-signature.svg",
+    "large": "illustrations/Large/Correspondence/letter-awaiting-signature.svg"
+   },
+   "animated": {
+    "small": "illustrations-animated/Small/Correspondence/letter-awaiting-signature-animated.svg",
+    "medium": "illustrations-animated/Medium/Correspondence/letter-awaiting-signature-animated.svg",
+    "large": "illustrations-animated/Large/Correspondence/letter-awaiting-signature-animated.svg"
+   }
+  },
+  "letter-delivered": {
+   "category": "Correspondence",
+   "static": {
+    "small": "illustrations/Small/Correspondence/letter-delivered.svg",
+    "medium": "illustrations/Medium/Correspondence/letter-delivered.svg",
+    "large": "illustrations/Large/Correspondence/letter-delivered.svg"
+   },
+   "animated": {
+    "small": "illustrations-animated/Small/Correspondence/letter-delivered-animated.svg",
+    "medium": "illustrations-animated/Medium/Correspondence/letter-delivered-animated.svg",
+    "large": "illustrations-animated/Large/Correspondence/letter-delivered-animated.svg"
+   }
+  },
+  "letter-returned": {
+   "category": "Correspondence",
+   "static": {
+    "small": "illustrations/Small/Correspondence/letter-returned.svg",
+    "medium": "illustrations/Medium/Correspondence/letter-returned.svg",
+    "large": "illustrations/Large/Correspondence/letter-returned.svg"
+   },
+   "animated": {
+    "small": "illustrations-animated/Small/Correspondence/letter-returned-animated.svg",
+    "medium": "illustrations-animated/Medium/Correspondence/letter-returned-animated.svg",
+    "large": "illustrations-animated/Large/Correspondence/letter-returned-animated.svg"
+   }
+  },
+  "no-correspondence": {
+   "category": "Correspondence",
+   "static": {
+    "small": "illustrations/Small/Correspondence/no-correspondence.svg",
+    "medium": "illustrations/Medium/Correspondence/no-correspondence.svg",
+    "large": "illustrations/Large/Correspondence/no-correspondence.svg"
+   },
+   "animated": {
+    "small": "illustrations-animated/Small/Correspondence/no-correspondence-animated.svg",
+    "medium": "illustrations-animated/Medium/Correspondence/no-correspondence-animated.svg",
+    "large": "illustrations-animated/Large/Correspondence/no-correspondence-animated.svg"
+   }
+  },
+  "taifa-correspondence": {
+   "category": "Correspondence",
+   "static": {
+    "small": "illustrations/Small/Correspondence/taifa-correspondence.svg",
+    "medium": "illustrations/Medium/Correspondence/taifa-correspondence.svg",
+    "large": "illustrations/Large/Correspondence/taifa-correspondence.svg"
+   },
+   "animated": {
+    "small": "illustrations-animated/Small/Correspondence/taifa-correspondence-animated.svg",
+    "medium": "illustrations-animated/Medium/Correspondence/taifa-correspondence-animated.svg",
+    "large": "illustrations-animated/Large/Correspondence/taifa-correspondence-animated.svg"
+   }
+  },
   "accessibility-preferences": {
    "category": "Devices & accessibility",
    "static": {
@@ -4106,6 +4236,136 @@
     "small": "illustrations-animated/Small/Docs & publishing/wrap-around-image-animated.svg",
     "medium": "illustrations-animated/Medium/Docs & publishing/wrap-around-image-animated.svg",
     "large": "illustrations-animated/Large/Docs & publishing/wrap-around-image-animated.svg"
+   }
+  },
+  "empty-records-archive": {
+   "category": "EDRMS",
+   "static": {
+    "small": "illustrations/Small/EDRMS/empty-records-archive.svg",
+    "medium": "illustrations/Medium/EDRMS/empty-records-archive.svg",
+    "large": "illustrations/Large/EDRMS/empty-records-archive.svg"
+   },
+   "animated": {
+    "small": "illustrations-animated/Small/EDRMS/empty-records-archive-animated.svg",
+    "medium": "illustrations-animated/Medium/EDRMS/empty-records-archive-animated.svg",
+    "large": "illustrations-animated/Large/EDRMS/empty-records-archive-animated.svg"
+   }
+  },
+  "file-a-record": {
+   "category": "EDRMS",
+   "static": {
+    "small": "illustrations/Small/EDRMS/file-a-record.svg",
+    "medium": "illustrations/Medium/EDRMS/file-a-record.svg",
+    "large": "illustrations/Large/EDRMS/file-a-record.svg"
+   },
+   "animated": {
+    "small": "illustrations-animated/Small/EDRMS/file-a-record-animated.svg",
+    "medium": "illustrations-animated/Medium/EDRMS/file-a-record-animated.svg",
+    "large": "illustrations-animated/Large/EDRMS/file-a-record-animated.svg"
+   }
+  },
+  "find-a-record": {
+   "category": "EDRMS",
+   "static": {
+    "small": "illustrations/Small/EDRMS/find-a-record.svg",
+    "medium": "illustrations/Medium/EDRMS/find-a-record.svg",
+    "large": "illustrations/Large/EDRMS/find-a-record.svg"
+   },
+   "animated": {
+    "small": "illustrations-animated/Small/EDRMS/find-a-record-animated.svg",
+    "medium": "illustrations-animated/Medium/EDRMS/find-a-record-animated.svg",
+    "large": "illustrations-animated/Large/EDRMS/find-a-record-animated.svg"
+   }
+  },
+  "record-access-restricted": {
+   "category": "EDRMS",
+   "static": {
+    "small": "illustrations/Small/EDRMS/record-access-restricted.svg",
+    "medium": "illustrations/Medium/EDRMS/record-access-restricted.svg",
+    "large": "illustrations/Large/EDRMS/record-access-restricted.svg"
+   },
+   "animated": {
+    "small": "illustrations-animated/Small/EDRMS/record-access-restricted-animated.svg",
+    "medium": "illustrations-animated/Medium/EDRMS/record-access-restricted-animated.svg",
+    "large": "illustrations-animated/Large/EDRMS/record-access-restricted-animated.svg"
+   }
+  },
+  "record-archived": {
+   "category": "EDRMS",
+   "static": {
+    "small": "illustrations/Small/EDRMS/record-archived.svg",
+    "medium": "illustrations/Medium/EDRMS/record-archived.svg",
+    "large": "illustrations/Large/EDRMS/record-archived.svg"
+   },
+   "animated": {
+    "small": "illustrations-animated/Small/EDRMS/record-archived-animated.svg",
+    "medium": "illustrations-animated/Medium/EDRMS/record-archived-animated.svg",
+    "large": "illustrations-animated/Large/EDRMS/record-archived-animated.svg"
+   }
+  },
+  "record-filing-failed": {
+   "category": "EDRMS",
+   "static": {
+    "small": "illustrations/Small/EDRMS/record-filing-failed.svg",
+    "medium": "illustrations/Medium/EDRMS/record-filing-failed.svg",
+    "large": "illustrations/Large/EDRMS/record-filing-failed.svg"
+   },
+   "animated": {
+    "small": "illustrations-animated/Small/EDRMS/record-filing-failed-animated.svg",
+    "medium": "illustrations-animated/Medium/EDRMS/record-filing-failed-animated.svg",
+    "large": "illustrations-animated/Large/EDRMS/record-filing-failed-animated.svg"
+   }
+  },
+  "record-retention-due": {
+   "category": "EDRMS",
+   "static": {
+    "small": "illustrations/Small/EDRMS/record-retention-due.svg",
+    "medium": "illustrations/Medium/EDRMS/record-retention-due.svg",
+    "large": "illustrations/Large/EDRMS/record-retention-due.svg"
+   },
+   "animated": {
+    "small": "illustrations-animated/Small/EDRMS/record-retention-due-animated.svg",
+    "medium": "illustrations-animated/Medium/EDRMS/record-retention-due-animated.svg",
+    "large": "illustrations-animated/Large/EDRMS/record-retention-due-animated.svg"
+   }
+  },
+  "record-version-history": {
+   "category": "EDRMS",
+   "static": {
+    "small": "illustrations/Small/EDRMS/record-version-history.svg",
+    "medium": "illustrations/Medium/EDRMS/record-version-history.svg",
+    "large": "illustrations/Large/EDRMS/record-version-history.svg"
+   },
+   "animated": {
+    "small": "illustrations-animated/Small/EDRMS/record-version-history-animated.svg",
+    "medium": "illustrations-animated/Medium/EDRMS/record-version-history-animated.svg",
+    "large": "illustrations-animated/Large/EDRMS/record-version-history-animated.svg"
+   }
+  },
+  "restore-archived-record": {
+   "category": "EDRMS",
+   "static": {
+    "small": "illustrations/Small/EDRMS/restore-archived-record.svg",
+    "medium": "illustrations/Medium/EDRMS/restore-archived-record.svg",
+    "large": "illustrations/Large/EDRMS/restore-archived-record.svg"
+   },
+   "animated": {
+    "small": "illustrations-animated/Small/EDRMS/restore-archived-record-animated.svg",
+    "medium": "illustrations-animated/Medium/EDRMS/restore-archived-record-animated.svg",
+    "large": "illustrations-animated/Large/EDRMS/restore-archived-record-animated.svg"
+   }
+  },
+  "taifa-edrms": {
+   "category": "EDRMS",
+   "static": {
+    "small": "illustrations/Small/EDRMS/taifa-edrms.svg",
+    "medium": "illustrations/Medium/EDRMS/taifa-edrms.svg",
+    "large": "illustrations/Large/EDRMS/taifa-edrms.svg"
+   },
+   "animated": {
+    "small": "illustrations-animated/Small/EDRMS/taifa-edrms-animated.svg",
+    "medium": "illustrations-animated/Medium/EDRMS/taifa-edrms-animated.svg",
+    "large": "illustrations-animated/Large/EDRMS/taifa-edrms-animated.svg"
    }
   },
   "empty-folder": {
@@ -7801,10 +8061,337 @@
    }
   }
  },
+ "scenes": {
+  "ai": {
+   "light": [
+    "scenes/ai/light/taifa-ai-draft-a-reply-light.svg",
+    "scenes/ai/light/taifa-ai-generate-an-image-light.svg",
+    "scenes/ai/light/taifa-ai-light.svg",
+    "scenes/ai/light/taifa-ai-summarise-a-document-light.svg",
+    "scenes/ai/light/taifa-ai-transcribe-a-meeting-light.svg"
+   ],
+   "dark": [
+    "scenes/ai/dark/taifa-ai-dark.svg",
+    "scenes/ai/dark/taifa-ai-draft-a-reply-dark.svg",
+    "scenes/ai/dark/taifa-ai-generate-an-image-dark.svg",
+    "scenes/ai/dark/taifa-ai-summarise-a-document-dark.svg",
+    "scenes/ai/dark/taifa-ai-transcribe-a-meeting-dark.svg"
+   ]
+  },
+  "calendar": {
+   "light": [
+    "scenes/calendar/light/taifa-calendar-across-time-zones-light.svg",
+    "scenes/calendar/light/taifa-calendar-find-a-free-slot-light.svg",
+    "scenes/calendar/light/taifa-calendar-invite-attendees-light.svg",
+    "scenes/calendar/light/taifa-calendar-light.svg",
+    "scenes/calendar/light/taifa-calendar-recurring-events-light.svg"
+   ],
+   "dark": [
+    "scenes/calendar/dark/taifa-calendar-across-time-zones-dark.svg",
+    "scenes/calendar/dark/taifa-calendar-dark.svg",
+    "scenes/calendar/dark/taifa-calendar-find-a-free-slot-dark.svg",
+    "scenes/calendar/dark/taifa-calendar-invite-attendees-dark.svg",
+    "scenes/calendar/dark/taifa-calendar-recurring-events-dark.svg"
+   ]
+  },
+  "chat": {
+   "light": [
+    "scenes/chat/light/taifa-chat-light.svg",
+    "scenes/chat/light/taifa-chat-mute-a-conversation-light.svg",
+    "scenes/chat/light/taifa-chat-share-a-photo-light.svg",
+    "scenes/chat/light/taifa-chat-team-channels-light.svg",
+    "scenes/chat/light/taifa-chat-voice-messages-light.svg"
+   ],
+   "dark": [
+    "scenes/chat/dark/taifa-chat-dark.svg",
+    "scenes/chat/dark/taifa-chat-mute-a-conversation-dark.svg",
+    "scenes/chat/dark/taifa-chat-share-a-photo-dark.svg",
+    "scenes/chat/dark/taifa-chat-team-channels-dark.svg",
+    "scenes/chat/dark/taifa-chat-voice-messages-dark.svg"
+   ]
+  },
+  "contacts": {
+   "light": [
+    "scenes/contacts/light/taifa-contacts-create-a-group-light.svg",
+    "scenes/contacts/light/taifa-contacts-import-contacts-light.svg",
+    "scenes/contacts/light/taifa-contacts-light.svg",
+    "scenes/contacts/light/taifa-contacts-merge-duplicates-light.svg",
+    "scenes/contacts/light/taifa-contacts-share-a-contact-light.svg"
+   ],
+   "dark": [
+    "scenes/contacts/dark/taifa-contacts-create-a-group-dark.svg",
+    "scenes/contacts/dark/taifa-contacts-dark.svg",
+    "scenes/contacts/dark/taifa-contacts-import-contacts-dark.svg",
+    "scenes/contacts/dark/taifa-contacts-merge-duplicates-dark.svg",
+    "scenes/contacts/dark/taifa-contacts-share-a-contact-dark.svg"
+   ]
+  },
+  "correspondence": {
+   "light": [
+    "scenes/correspondence/light/taifa-correspondence-acknowledge-receipt-light.svg",
+    "scenes/correspondence/light/taifa-correspondence-draft-an-official-letter-light.svg",
+    "scenes/correspondence/light/taifa-correspondence-light.svg",
+    "scenes/correspondence/light/taifa-correspondence-route-for-approval-light.svg",
+    "scenes/correspondence/light/taifa-correspondence-track-a-dispatch-light.svg"
+   ],
+   "dark": [
+    "scenes/correspondence/dark/taifa-correspondence-acknowledge-receipt-dark.svg",
+    "scenes/correspondence/dark/taifa-correspondence-dark.svg",
+    "scenes/correspondence/dark/taifa-correspondence-draft-an-official-letter-dark.svg",
+    "scenes/correspondence/dark/taifa-correspondence-route-for-approval-dark.svg",
+    "scenes/correspondence/dark/taifa-correspondence-track-a-dispatch-dark.svg"
+   ]
+  },
+  "cyber-security": {
+   "light": [
+    "scenes/cyber-security/light/taifa-cyber-security-flag-suspicious-links-light.svg",
+    "scenes/cyber-security/light/taifa-cyber-security-light.svg",
+    "scenes/cyber-security/light/taifa-cyber-security-quarantine-a-file-light.svg",
+    "scenes/cyber-security/light/taifa-cyber-security-review-device-access-light.svg",
+    "scenes/cyber-security/light/taifa-cyber-security-scan-for-threats-light.svg"
+   ],
+   "dark": [
+    "scenes/cyber-security/dark/taifa-cyber-security-dark.svg",
+    "scenes/cyber-security/dark/taifa-cyber-security-flag-suspicious-links-dark.svg",
+    "scenes/cyber-security/dark/taifa-cyber-security-quarantine-a-file-dark.svg",
+    "scenes/cyber-security/dark/taifa-cyber-security-review-device-access-dark.svg",
+    "scenes/cyber-security/dark/taifa-cyber-security-scan-for-threats-dark.svg"
+   ]
+  },
+  "docs": {
+   "light": [
+    "scenes/docs/light/taifa-docs-co-edit-a-document-light.svg",
+    "scenes/docs/light/taifa-docs-compare-revisions-light.svg",
+    "scenes/docs/light/taifa-docs-export-a-document-light.svg",
+    "scenes/docs/light/taifa-docs-light.svg",
+    "scenes/docs/light/taifa-docs-review-comments-light.svg"
+   ],
+   "dark": [
+    "scenes/docs/dark/taifa-docs-co-edit-a-document-dark.svg",
+    "scenes/docs/dark/taifa-docs-compare-revisions-dark.svg",
+    "scenes/docs/dark/taifa-docs-dark.svg",
+    "scenes/docs/dark/taifa-docs-export-a-document-dark.svg",
+    "scenes/docs/dark/taifa-docs-review-comments-dark.svg"
+   ]
+  },
+  "drive": {
+   "light": [
+    "scenes/drive/light/taifa-drive-light.svg",
+    "scenes/drive/light/taifa-drive-restore-a-deleted-file-light.svg",
+    "scenes/drive/light/taifa-drive-share-a-file-light.svg",
+    "scenes/drive/light/taifa-drive-sync-for-offline-use-light.svg",
+    "scenes/drive/light/taifa-drive-upload-a-folder-light.svg"
+   ],
+   "dark": [
+    "scenes/drive/dark/taifa-drive-dark.svg",
+    "scenes/drive/dark/taifa-drive-restore-a-deleted-file-dark.svg",
+    "scenes/drive/dark/taifa-drive-share-a-file-dark.svg",
+    "scenes/drive/dark/taifa-drive-sync-for-offline-use-dark.svg",
+    "scenes/drive/dark/taifa-drive-upload-a-folder-dark.svg"
+   ]
+  },
+  "edmrs": {
+   "light": [
+    "scenes/edmrs/light/taifa-edmrs-light.svg",
+    "scenes/edmrs/light/taifa-edmrs-register-a-record-light.svg",
+    "scenes/edmrs/light/taifa-edmrs-restrict-record-access-light.svg",
+    "scenes/edmrs/light/taifa-edmrs-review-retention-dates-light.svg",
+    "scenes/edmrs/light/taifa-edmrs-search-the-archive-light.svg"
+   ],
+   "dark": [
+    "scenes/edmrs/dark/taifa-edmrs-dark.svg",
+    "scenes/edmrs/dark/taifa-edmrs-register-a-record-dark.svg",
+    "scenes/edmrs/dark/taifa-edmrs-restrict-record-access-dark.svg",
+    "scenes/edmrs/dark/taifa-edmrs-review-retention-dates-dark.svg",
+    "scenes/edmrs/dark/taifa-edmrs-search-the-archive-dark.svg"
+   ]
+  },
+  "forms": {
+   "light": [
+    "scenes/forms/light/taifa-forms-analyse-responses-light.svg",
+    "scenes/forms/light/taifa-forms-collect-feedback-light.svg",
+    "scenes/forms/light/taifa-forms-design-a-survey-light.svg",
+    "scenes/forms/light/taifa-forms-light.svg",
+    "scenes/forms/light/taifa-forms-submission-receipt-light.svg"
+   ],
+   "dark": [
+    "scenes/forms/dark/taifa-forms-analyse-responses-dark.svg",
+    "scenes/forms/dark/taifa-forms-collect-feedback-dark.svg",
+    "scenes/forms/dark/taifa-forms-dark.svg",
+    "scenes/forms/dark/taifa-forms-design-a-survey-dark.svg",
+    "scenes/forms/dark/taifa-forms-submission-receipt-dark.svg"
+   ]
+  },
+  "mail": {
+   "light": [
+    "scenes/mail/light/taifa-mail-block-suspicious-mail-light.svg",
+    "scenes/mail/light/taifa-mail-light.svg",
+    "scenes/mail/light/taifa-mail-organise-your-inbox-light.svg",
+    "scenes/mail/light/taifa-mail-schedule-an-email-light.svg",
+    "scenes/mail/light/taifa-mail-send-attachments-light.svg"
+   ],
+   "dark": [
+    "scenes/mail/dark/taifa-mail-block-suspicious-mail-dark.svg",
+    "scenes/mail/dark/taifa-mail-dark.svg",
+    "scenes/mail/dark/taifa-mail-organise-your-inbox-dark.svg",
+    "scenes/mail/dark/taifa-mail-schedule-an-email-dark.svg",
+    "scenes/mail/dark/taifa-mail-send-attachments-dark.svg"
+   ]
+  },
+  "meet": {
+   "light": [
+    "scenes/meet/light/taifa-meet-group-video-call-light.svg",
+    "scenes/meet/light/taifa-meet-light.svg",
+    "scenes/meet/light/taifa-meet-play-a-recording-light.svg",
+    "scenes/meet/light/taifa-meet-present-your-screen-light.svg",
+    "scenes/meet/light/taifa-meet-schedule-a-call-light.svg"
+   ],
+   "dark": [
+    "scenes/meet/dark/taifa-meet-dark.svg",
+    "scenes/meet/dark/taifa-meet-group-video-call-dark.svg",
+    "scenes/meet/dark/taifa-meet-play-a-recording-dark.svg",
+    "scenes/meet/dark/taifa-meet-present-your-screen-dark.svg",
+    "scenes/meet/dark/taifa-meet-schedule-a-call-dark.svg"
+   ]
+  },
+  "notes": {
+   "light": [
+    "scenes/notes/light/taifa-notes-capture-a-voice-note-light.svg",
+    "scenes/notes/light/taifa-notes-light.svg",
+    "scenes/notes/light/taifa-notes-organise-by-label-light.svg",
+    "scenes/notes/light/taifa-notes-pin-a-reminder-light.svg",
+    "scenes/notes/light/taifa-notes-turn-notes-into-tasks-light.svg"
+   ],
+   "dark": [
+    "scenes/notes/dark/taifa-notes-capture-a-voice-note-dark.svg",
+    "scenes/notes/dark/taifa-notes-dark.svg",
+    "scenes/notes/dark/taifa-notes-organise-by-label-dark.svg",
+    "scenes/notes/dark/taifa-notes-pin-a-reminder-dark.svg",
+    "scenes/notes/dark/taifa-notes-turn-notes-into-tasks-dark.svg"
+   ]
+  },
+  "one": {
+   "light": [
+    "scenes/one/light/taifa-one-find-anything-light.svg",
+    "scenes/one/light/taifa-one-invite-your-team-light.svg",
+    "scenes/one/light/taifa-one-light.svg",
+    "scenes/one/light/taifa-one-set-up-a-workspace-light.svg",
+    "scenes/one/light/taifa-one-work-across-devices-light.svg"
+   ],
+   "dark": [
+    "scenes/one/dark/taifa-one-dark.svg",
+    "scenes/one/dark/taifa-one-find-anything-dark.svg",
+    "scenes/one/dark/taifa-one-invite-your-team-dark.svg",
+    "scenes/one/dark/taifa-one-set-up-a-workspace-dark.svg",
+    "scenes/one/dark/taifa-one-work-across-devices-dark.svg"
+   ]
+  },
+  "sheets": {
+   "light": [
+    "scenes/sheets/light/taifa-sheets-build-a-chart-light.svg",
+    "scenes/sheets/light/taifa-sheets-filter-rows-light.svg",
+    "scenes/sheets/light/taifa-sheets-import-data-light.svg",
+    "scenes/sheets/light/taifa-sheets-light.svg",
+    "scenes/sheets/light/taifa-sheets-track-a-budget-light.svg"
+   ],
+   "dark": [
+    "scenes/sheets/dark/taifa-sheets-build-a-chart-dark.svg",
+    "scenes/sheets/dark/taifa-sheets-dark.svg",
+    "scenes/sheets/dark/taifa-sheets-filter-rows-dark.svg",
+    "scenes/sheets/dark/taifa-sheets-import-data-dark.svg",
+    "scenes/sheets/dark/taifa-sheets-track-a-budget-dark.svg"
+   ]
+  },
+  "sign": {
+   "light": [
+    "scenes/sign/light/taifa-sign-light.svg",
+    "scenes/sign/light/taifa-sign-request-signatures-light.svg",
+    "scenes/sign/light/taifa-sign-review-an-agreement-light.svg",
+    "scenes/sign/light/taifa-sign-signed-copy-delivered-light.svg",
+    "scenes/sign/light/taifa-sign-verify-a-signature-light.svg"
+   ],
+   "dark": [
+    "scenes/sign/dark/taifa-sign-dark.svg",
+    "scenes/sign/dark/taifa-sign-request-signatures-dark.svg",
+    "scenes/sign/dark/taifa-sign-review-an-agreement-dark.svg",
+    "scenes/sign/dark/taifa-sign-signed-copy-delivered-dark.svg",
+    "scenes/sign/dark/taifa-sign-verify-a-signature-dark.svg"
+   ]
+  },
+  "slides": {
+   "light": [
+    "scenes/slides/light/taifa-slides-arrange-slides-light.svg",
+    "scenes/slides/light/taifa-slides-light.svg",
+    "scenes/slides/light/taifa-slides-rehearse-timing-light.svg",
+    "scenes/slides/light/taifa-slides-share-a-deck-light.svg",
+    "scenes/slides/light/taifa-slides-speaker-notes-light.svg"
+   ],
+   "dark": [
+    "scenes/slides/dark/taifa-slides-arrange-slides-dark.svg",
+    "scenes/slides/dark/taifa-slides-dark.svg",
+    "scenes/slides/dark/taifa-slides-rehearse-timing-dark.svg",
+    "scenes/slides/dark/taifa-slides-share-a-deck-dark.svg",
+    "scenes/slides/dark/taifa-slides-speaker-notes-dark.svg"
+   ]
+  },
+  "support": {
+   "light": [
+    "scenes/support/light/taifa-support-issue-resolved-light.svg",
+    "scenes/support/light/taifa-support-light.svg",
+    "scenes/support/light/taifa-support-open-a-ticket-light.svg",
+    "scenes/support/light/taifa-support-track-a-request-light.svg",
+    "scenes/support/light/taifa-support-transfer-to-an-agent-light.svg"
+   ],
+   "dark": [
+    "scenes/support/dark/taifa-support-dark.svg",
+    "scenes/support/dark/taifa-support-issue-resolved-dark.svg",
+    "scenes/support/dark/taifa-support-open-a-ticket-dark.svg",
+    "scenes/support/dark/taifa-support-track-a-request-dark.svg",
+    "scenes/support/dark/taifa-support-transfer-to-an-agent-dark.svg"
+   ]
+  },
+  "tasks": {
+   "light": [
+    "scenes/tasks/light/taifa-tasks-assign-work-light.svg",
+    "scenes/tasks/light/taifa-tasks-deadline-reminder-light.svg",
+    "scenes/tasks/light/taifa-tasks-light.svg",
+    "scenes/tasks/light/taifa-tasks-plan-a-project-light.svg",
+    "scenes/tasks/light/taifa-tasks-reach-a-milestone-light.svg"
+   ],
+   "dark": [
+    "scenes/tasks/dark/taifa-tasks-assign-work-dark.svg",
+    "scenes/tasks/dark/taifa-tasks-dark.svg",
+    "scenes/tasks/dark/taifa-tasks-deadline-reminder-dark.svg",
+    "scenes/tasks/dark/taifa-tasks-plan-a-project-dark.svg",
+    "scenes/tasks/dark/taifa-tasks-reach-a-milestone-dark.svg"
+   ]
+  },
+  "vpn": {
+   "light": [
+    "scenes/vpn/light/taifa-vpn-choose-a-region-light.svg",
+    "scenes/vpn/light/taifa-vpn-light.svg",
+    "scenes/vpn/light/taifa-vpn-protect-public-wi-fi-light.svg",
+    "scenes/vpn/light/taifa-vpn-reconnect-automatically-light.svg",
+    "scenes/vpn/light/taifa-vpn-secure-remote-access-light.svg"
+   ],
+   "dark": [
+    "scenes/vpn/dark/taifa-vpn-choose-a-region-dark.svg",
+    "scenes/vpn/dark/taifa-vpn-dark.svg",
+    "scenes/vpn/dark/taifa-vpn-protect-public-wi-fi-dark.svg",
+    "scenes/vpn/dark/taifa-vpn-reconnect-automatically-dark.svg",
+    "scenes/vpn/dark/taifa-vpn-secure-remote-access-dark.svg"
+   ]
+  }
+ },
  "logos": {
   "ai": [
    "apple-touch-icon.png",
+   "favicon-16.png",
+   "favicon-32.png",
+   "favicon-48.png",
+   "favicon.ico",
    "favicon.svg",
+   "icon-192.png",
    "icon-512.png",
    "icon-maskable-512.png",
    "symbol-1024.png",
@@ -7823,7 +8410,12 @@
   ],
   "calendar": [
    "apple-touch-icon.png",
+   "favicon-16.png",
+   "favicon-32.png",
+   "favicon-48.png",
+   "favicon.ico",
    "favicon.svg",
+   "icon-192.png",
    "icon-512.png",
    "icon-maskable-512.png",
    "symbol-1024.png",
@@ -7842,7 +8434,12 @@
   ],
   "chat": [
    "apple-touch-icon.png",
+   "favicon-16.png",
+   "favicon-32.png",
+   "favicon-48.png",
+   "favicon.ico",
    "favicon.svg",
+   "icon-192.png",
    "icon-512.png",
    "icon-maskable-512.png",
    "symbol-1024.png",
@@ -7861,7 +8458,36 @@
   ],
   "contacts": [
    "apple-touch-icon.png",
+   "favicon-16.png",
+   "favicon-32.png",
+   "favicon-48.png",
+   "favicon.ico",
    "favicon.svg",
+   "icon-192.png",
+   "icon-512.png",
+   "icon-maskable-512.png",
+   "symbol-1024.png",
+   "symbol-dark-1024.png",
+   "symbol-dark.svg",
+   "symbol-flat-dark.svg",
+   "symbol-flat.svg",
+   "symbol-mono-black.svg",
+   "symbol-mono-green.svg",
+   "symbol-mono-white.svg",
+   "symbol.svg",
+   "wordmark-1600.png",
+   "wordmark-dark-1600.png",
+   "wordmark-dark.svg",
+   "wordmark.svg"
+  ],
+  "correspondence": [
+   "apple-touch-icon.png",
+   "favicon-16.png",
+   "favicon-32.png",
+   "favicon-48.png",
+   "favicon.ico",
+   "favicon.svg",
+   "icon-192.png",
    "icon-512.png",
    "icon-maskable-512.png",
    "symbol-1024.png",
@@ -7880,7 +8506,36 @@
   ],
   "cyber-security": [
    "apple-touch-icon.png",
+   "favicon-16.png",
+   "favicon-32.png",
+   "favicon-48.png",
+   "favicon.ico",
    "favicon.svg",
+   "icon-192.png",
+   "icon-512.png",
+   "icon-maskable-512.png",
+   "symbol-1024.png",
+   "symbol-dark-1024.png",
+   "symbol-dark.svg",
+   "symbol-flat-dark.svg",
+   "symbol-flat.svg",
+   "symbol-mono-black.svg",
+   "symbol-mono-green.svg",
+   "symbol-mono-white.svg",
+   "symbol.svg",
+   "wordmark-1600.png",
+   "wordmark-dark-1600.png",
+   "wordmark-dark.svg",
+   "wordmark.svg"
+  ],
+  "dns": [
+   "apple-touch-icon.png",
+   "favicon-16.png",
+   "favicon-32.png",
+   "favicon-48.png",
+   "favicon.ico",
+   "favicon.svg",
+   "icon-192.png",
    "icon-512.png",
    "icon-maskable-512.png",
    "symbol-1024.png",
@@ -7899,7 +8554,12 @@
   ],
   "docs": [
    "apple-touch-icon.png",
+   "favicon-16.png",
+   "favicon-32.png",
+   "favicon-48.png",
+   "favicon.ico",
    "favicon.svg",
+   "icon-192.png",
    "icon-512.png",
    "icon-maskable-512.png",
    "symbol-1024.png",
@@ -7918,7 +8578,36 @@
   ],
   "drive": [
    "apple-touch-icon.png",
+   "favicon-16.png",
+   "favicon-32.png",
+   "favicon-48.png",
+   "favicon.ico",
    "favicon.svg",
+   "icon-192.png",
+   "icon-512.png",
+   "icon-maskable-512.png",
+   "symbol-1024.png",
+   "symbol-dark-1024.png",
+   "symbol-dark.svg",
+   "symbol-flat-dark.svg",
+   "symbol-flat.svg",
+   "symbol-mono-black.svg",
+   "symbol-mono-green.svg",
+   "symbol-mono-white.svg",
+   "symbol.svg",
+   "wordmark-1600.png",
+   "wordmark-dark-1600.png",
+   "wordmark-dark.svg",
+   "wordmark.svg"
+  ],
+  "edmrs": [
+   "apple-touch-icon.png",
+   "favicon-16.png",
+   "favicon-32.png",
+   "favicon-48.png",
+   "favicon.ico",
+   "favicon.svg",
+   "icon-192.png",
    "icon-512.png",
    "icon-maskable-512.png",
    "symbol-1024.png",
@@ -7937,7 +8626,12 @@
   ],
   "forms": [
    "apple-touch-icon.png",
+   "favicon-16.png",
+   "favicon-32.png",
+   "favicon-48.png",
+   "favicon.ico",
    "favicon.svg",
+   "icon-192.png",
    "icon-512.png",
    "icon-maskable-512.png",
    "symbol-1024.png",
@@ -7956,7 +8650,12 @@
   ],
   "mail": [
    "apple-touch-icon.png",
+   "favicon-16.png",
+   "favicon-32.png",
+   "favicon-48.png",
+   "favicon.ico",
    "favicon.svg",
+   "icon-192.png",
    "icon-512.png",
    "icon-maskable-512.png",
    "symbol-1024.png",
@@ -7975,7 +8674,12 @@
   ],
   "meet": [
    "apple-touch-icon.png",
+   "favicon-16.png",
+   "favicon-32.png",
+   "favicon-48.png",
+   "favicon.ico",
    "favicon.svg",
+   "icon-192.png",
    "icon-512.png",
    "icon-maskable-512.png",
    "symbol-1024.png",
@@ -7994,7 +8698,12 @@
   ],
   "notes": [
    "apple-touch-icon.png",
+   "favicon-16.png",
+   "favicon-32.png",
+   "favicon-48.png",
+   "favicon.ico",
    "favicon.svg",
+   "icon-192.png",
    "icon-512.png",
    "icon-maskable-512.png",
    "symbol-1024.png",
@@ -8015,7 +8724,34 @@
    "apple-touch-icon.png",
    "compact-n-dark.svg",
    "compact-n.svg",
+   "family/compact-n-reversed.svg",
+   "family/compact-n.svg",
+   "family/horizontal-reversed.svg",
+   "family/horizontal.svg",
+   "family/o-ring-reversed.svg",
+   "family/o-ring.svg",
+   "family/small-taifa-reversed.svg",
+   "family/small-taifa.svg",
+   "family/stacked-centre-reversed.svg",
+   "family/stacked-centre.svg",
+   "family/stacked-left-reversed.svg",
+   "family/stacked-left.svg",
+   "family/stacked-right-reversed.svg",
+   "family/stacked-right.svg",
+   "family/stacked-wide-reversed.svg",
+   "family/stacked-wide.svg",
+   "family/symbol-reversed.svg",
+   "family/symbol.svg",
+   "family/wordmark-compact-n-reversed.svg",
+   "family/wordmark-compact-n.svg",
+   "family/wordmark-ring-reversed.svg",
+   "family/wordmark-ring.svg",
+   "favicon-16.png",
+   "favicon-32.png",
+   "favicon-48.png",
+   "favicon.ico",
    "favicon.svg",
+   "icon-192.png",
    "icon-512.png",
    "icon-maskable-512.png",
    "symbol-1024.png",
@@ -8034,7 +8770,12 @@
   ],
   "sheets": [
    "apple-touch-icon.png",
+   "favicon-16.png",
+   "favicon-32.png",
+   "favicon-48.png",
+   "favicon.ico",
    "favicon.svg",
+   "icon-192.png",
    "icon-512.png",
    "icon-maskable-512.png",
    "symbol-1024.png",
@@ -8053,7 +8794,12 @@
   ],
   "sign": [
    "apple-touch-icon.png",
+   "favicon-16.png",
+   "favicon-32.png",
+   "favicon-48.png",
+   "favicon.ico",
    "favicon.svg",
+   "icon-192.png",
    "icon-512.png",
    "icon-maskable-512.png",
    "symbol-1024.png",
@@ -8072,7 +8818,12 @@
   ],
   "slides": [
    "apple-touch-icon.png",
+   "favicon-16.png",
+   "favicon-32.png",
+   "favicon-48.png",
+   "favicon.ico",
    "favicon.svg",
+   "icon-192.png",
    "icon-512.png",
    "icon-maskable-512.png",
    "symbol-1024.png",
@@ -8091,7 +8842,12 @@
   ],
   "support": [
    "apple-touch-icon.png",
+   "favicon-16.png",
+   "favicon-32.png",
+   "favicon-48.png",
+   "favicon.ico",
    "favicon.svg",
+   "icon-192.png",
    "icon-512.png",
    "icon-maskable-512.png",
    "symbol-1024.png",
@@ -8110,7 +8866,12 @@
   ],
   "tasks": [
    "apple-touch-icon.png",
+   "favicon-16.png",
+   "favicon-32.png",
+   "favicon-48.png",
+   "favicon.ico",
    "favicon.svg",
+   "icon-192.png",
    "icon-512.png",
    "icon-maskable-512.png",
    "symbol-1024.png",
@@ -8129,7 +8890,12 @@
   ],
   "vpn": [
    "apple-touch-icon.png",
+   "favicon-16.png",
+   "favicon-32.png",
+   "favicon-48.png",
+   "favicon.ico",
    "favicon.svg",
+   "icon-192.png",
    "icon-512.png",
    "icon-maskable-512.png",
    "symbol-1024.png",
@@ -8146,5 +8912,15 @@
    "wordmark-dark.svg",
    "wordmark.svg"
   ]
- }
+ },
+ "palette": [
+  "palette/colours.json",
+  "palette/palette.json",
+  "palette/palette.css"
+ ],
+ "fonts": [
+  "fonts/Inter-400Regular.ttf",
+  "fonts/Inter-700Bold.ttf",
+  "fonts/OFL.txt"
+ ]
 }

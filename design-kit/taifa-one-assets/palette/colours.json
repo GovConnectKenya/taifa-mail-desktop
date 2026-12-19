@@ -1,0 +1,156 @@
+[
+  {
+    "name": "Kenya green",
+    "hex": "#065506",
+    "role": "Primary green for flat marks and wordmarks",
+    "category": "Core colours",
+    "source": "identity.js"
+  },
+  {
+    "name": "Kenya red",
+    "hex": "#D01315",
+    "role": "Red details in flat marks and wordmarks",
+    "category": "Core colours",
+    "source": "identity.js"
+  },
+  {
+    "name": "Ink",
+    "hex": "#101010",
+    "role": "Headings and body text on light surfaces",
+    "category": "Core colours",
+    "source": "palette-data.js"
+  },
+  {
+    "name": "White",
+    "hex": "#FFFFFF",
+    "role": "Single-colour marks on dark surfaces",
+    "category": "Core colours",
+    "source": "identity.js"
+  },
+  {
+    "name": "Deep green",
+    "hex": "#055306",
+    "role": "Shadow in green logo gradients",
+    "category": "Core colours",
+    "source": "library.js"
+  },
+  {
+    "name": "Leaf",
+    "hex": "#0B860D",
+    "role": "Green folds in full-colour marks",
+    "category": "Core colours",
+    "source": "library.js"
+  },
+  {
+    "name": "Deep red",
+    "hex": "#8C0606",
+    "role": "Shadow in red logo gradients",
+    "category": "Core colours",
+    "source": "library.js"
+  },
+  {
+    "name": "Scarlet",
+    "hex": "#F73034",
+    "role": "Highlight in red logo gradients",
+    "category": "Core colours",
+    "source": "library.js"
+  },
+  {
+    "name": "Deep red accent",
+    "hex": "#8C1B27",
+    "role": "Alternative red accent",
+    "category": "Accent presets",
+    "source": "library.js"
+  },
+  {
+    "name": "Ochre",
+    "hex": "#B57C21",
+    "role": "Warm product accent",
+    "category": "Accent presets",
+    "source": "library.js"
+  },
+  {
+    "name": "Teal",
+    "hex": "#008779",
+    "role": "Teal product accent",
+    "category": "Accent presets",
+    "source": "library.js"
+  },
+  {
+    "name": "Blue",
+    "hex": "#316BC1",
+    "role": "Blue product accent",
+    "category": "Accent presets",
+    "source": "library.js"
+  },
+  {
+    "name": "Violet",
+    "hex": "#754DB2",
+    "role": "Violet product accent",
+    "category": "Accent presets",
+    "source": "library.js"
+  },
+  {
+    "name": "Bright green",
+    "hex": "#47E845",
+    "role": "Green lettering on dark surfaces",
+    "category": "Dark wordmarks",
+    "source": "identity.js"
+  },
+  {
+    "name": "Bright red",
+    "hex": "#FE4347",
+    "role": "Red lettering on dark surfaces",
+    "category": "Dark wordmarks",
+    "source": "identity.js"
+  },
+  {
+    "name": "Off-white",
+    "hex": "#F7FCF9",
+    "role": "Neutral lettering on dark surfaces",
+    "category": "Dark wordmarks",
+    "source": "identity.js"
+  },
+  {
+    "name": "Slate 900",
+    "hex": "#13221E",
+    "role": "Deep green neutral for secondary headings",
+    "category": "Light interface",
+    "source": "library.css"
+  },
+  {
+    "name": "Forest",
+    "hex": "#006C4C",
+    "role": "Active links and selected labels",
+    "category": "Light interface",
+    "source": "library.css"
+  },
+  {
+    "name": "Canvas",
+    "hex": "#F8F9F8",
+    "role": "Page background",
+    "category": "Light interface",
+    "source": "library.css"
+  },
+  {
+    "name": "Pale ink",
+    "hex": "#F5FAF7",
+    "role": "Primary text",
+    "category": "Dark interface",
+    "source": "library.css"
+  },
+  {
+    "name": "Mint",
+    "hex": "#66E7AC",
+    "role": "Active links and selected labels",
+    "category": "Dark interface",
+    "source": "library.css"
+  },
+  {
+    "name": "Night",
+    "hex": "#0A1814",
+    "role": "Page background",
+    "category": "Dark interface",
+    "source": "library.css"
+  }
+]
