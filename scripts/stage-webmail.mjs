@@ -5,7 +5,7 @@
 //
 // TAIFA_MAIL_DIR is a checkout of GovConnectKenya/taifa-mail (default:
 // ../taifa-mail next to this repo). With --build the webmail's desktop bundle
-// is built first (npm ci + webmail/scripts/build-desktop.mjs); without it an
+// is built first (pnpm install + webmail/scripts/build-desktop.mjs); without it an
 // existing webmail/.desktop/build is staged as is.
 //
 // A package must never ship without its UI, so any problem here is a hard
@@ -36,8 +36,10 @@ if (!fs.existsSync(path.join(webmail, 'package.json'))) {
 }
 
 if (process.argv.includes('--build')) {
-  const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm';
-  execFileSync(npm, ['ci', '--no-audit', '--no-fund'], { cwd: webmail, stdio: 'inherit', shell: process.platform === 'win32' });
+  // The webmail installs with pnpm (its Dockerfile does the same); its
+  // package-lock.json is no longer kept in step with package.json.
+  const corepack = process.platform === 'win32' ? 'corepack.cmd' : 'corepack';
+  execFileSync(corepack, ['pnpm@12.30.1', 'install', '--frozen-lockfile'], { cwd: webmail, stdio: 'inherit', shell: process.platform === 'win32' });
   execFileSync(process.execPath, ['scripts/build-desktop.mjs'], { cwd: webmail, stdio: 'inherit' });
 }
 
