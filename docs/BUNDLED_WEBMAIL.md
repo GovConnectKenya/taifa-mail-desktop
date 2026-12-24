@@ -135,7 +135,8 @@ Two further benefits of the real origin:
   0.1.x session carries over (tested as a profile upgrade). Packaged builds also
   ignore `--remote-debugging-port` / `--remote-debugging-pipe`, which would
   otherwise let any local process read the session over the DevTools protocol.
-- **Entitlements** are only JIT and unsigned executable memory.
+- **Entitlements** are JIT and unsigned executable memory, plus the camera and
+  microphone for Taifa Meet calls. Mail pages are refused both (MEET_CALLS.md).
 - **What a compromised bundle could do** is what a compromised webmail can do
   in a browser: the renderer is sandboxed, context-isolated, without Node, and
   without a bridge. The trust boundary is the same as the thin shell's.
