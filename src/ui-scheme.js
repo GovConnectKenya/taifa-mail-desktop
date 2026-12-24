@@ -32,6 +32,11 @@ const PAGES = Object.freeze({
   'tray/icons/setting.svg': 'tray/icons/setting.svg',
   'shell/offline.html': 'shell/offline.html',
   'shell/signin.html': 'shell/signin.html',
+  // The screen picker for a call (screen-picker.js). Its script and style are
+  // files, so its policy needs no 'unsafe-inline'.
+  'meet/picker.html': 'meet/picker.html',
+  'meet/picker.js': 'meet/picker.js',
+  'meet/picker.css': 'meet/picker.css',
   // The find bar (src/find), shown over a mail window by find.js.
   'find/find.html': 'find/find.html',
   'find/icons/arrow-up3.svg': 'find/icons/arrow-up3.svg',
@@ -56,7 +61,7 @@ const PAGES = Object.freeze({
   'about/fonts/JetBrainsMono-Regular.woff2': 'about/fonts/JetBrainsMono-Regular.woff2',
 });
 
-const TYPES = { '.html': 'text/html; charset=utf-8', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
 function contentType(file) {
   return TYPES[path.extname(file)] || 'application/octet-stream';
 }

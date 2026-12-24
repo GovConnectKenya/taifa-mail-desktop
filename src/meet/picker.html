@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <!-- The screen picker for a call (src/screen-picker.js). Colours, type and
+         radii follow the find bar and the About window. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src taifa-ui://app/meet/picker.js; style-src taifa-ui://app/meet/picker.css; font-src taifa-ui:; img-src data:; base-uri 'none'; form-action 'none'" />
+    <title>Share your screen</title>
+    <link rel="stylesheet" href="taifa-ui://app/meet/picker.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Choose what to share</h1>
+      <p>Everyone in the call sees what you choose until you stop sharing.</p>
+      <div id="list" role="radiogroup" aria-label="Screens and windows"></div>
+    </main>
+    <footer>
+      <button id="cancel" type="button">Cancel</button>
+      <button id="share" type="button" class="primary" disabled>Share</button>
+    </footer>
+    <script src="taifa-ui://app/meet/picker.js"></script>
+  </body>
+</html>

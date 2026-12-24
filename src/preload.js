@@ -28,6 +28,7 @@ const { contextBridge, ipcRenderer } = require('electron');
 const IS_UI = location.protocol === 'taifa-ui:' && location.hostname === 'app';
 const IS_ABOUT = IS_UI && location.pathname === '/about/about.html';
 const IS_FIND = IS_UI && location.pathname === '/find/find.html';
+const IS_PICKER = IS_UI && location.pathname === '/meet/picker.html';
 
 // The find bar gets only what a find bar needs. Every call is a fixed channel;
 // main clips the text, checks the sender is one of its find bars and decides
@@ -58,7 +59,17 @@ if (IS_ABOUT) {
   });
 }
 
-if (IS_UI && !IS_ABOUT && !IS_FIND) {
+// The screen picker for a call. choose() names a source by its place in the
+// list main sent; main holds the ids and checks the sender (screen-picker.js).
+if (IS_PICKER) {
+  contextBridge.exposeInMainWorld('taifaPicker', {
+    list: () => ipcRenderer.invoke('picker:list'),
+    choose: (index) => ipcRenderer.send('picker:choose', Number(index)),
+    cancel: () => ipcRenderer.send('picker:cancel'),
+  });
+}
+
+if (IS_UI && !IS_ABOUT && !IS_FIND && !IS_PICKER) {
   contextBridge.exposeInMainWorld('taifaShell', {
     // -- offline page ----------------------------------------------------
     // Safe even in principle: it takes no arguments, and all it can do is ask
