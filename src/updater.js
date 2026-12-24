@@ -99,6 +99,17 @@ function wireEvents() {
   });
 }
 
+// The restart closes every window, so main gets to ask first when a call is
+// running (initUpdater's beforeRestart). False keeps the app as it is; the
+// update then installs at the next quit.
+let beforeRestart = null;
+function restart() {
+  setImmediate(async () => {
+    if (beforeRestart && !(await beforeRestart())) return;
+    autoUpdater.quitAndInstall(false, true);
+  });
+}
+
 function promptRestart(version) {
   dialog
     .showMessageBox({
@@ -117,7 +128,7 @@ function promptRestart(version) {
       if (response !== 0) return;
       // Let the download settle (and this dialog finish closing) before tearing
       // the app down, same as the template does.
-      setImmediate(() => autoUpdater.quitAndInstall(false, true));
+      restart();
     })
     .catch((e) => console.error('[updater] restart prompt failed:', e));
 }
@@ -157,6 +168,7 @@ async function check() {
 // drive the tray tooltip and menu items.
 function initUpdater(opts) {
   if (opts && typeof opts.onState === 'function') onState = opts.onState;
+  if (opts && typeof opts.beforeRestart === 'function') beforeRestart = opts.beforeRestart;
 
   if (!app.isPackaged) {
     // Nothing real to check against: a dev build has no release to compare to.
@@ -201,7 +213,7 @@ function getStatus() {
 function quitAndInstallNow() {
   if (!app.isPackaged || lastStatus.state !== 'ready') return;
   // setImmediate so the caller's IPC handler returns first, same as the dialog.
-  setImmediate(() => autoUpdater.quitAndInstall(false, true));
+  restart();
 }
 
 // A quiet check, used when the bundled webmail is older than the backend

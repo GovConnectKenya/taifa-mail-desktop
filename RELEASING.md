@@ -343,7 +343,8 @@ Two more things in the workflow that look redundant and are not:
 ### The entitlements file is copied verbatim
 
 `build/entitlements.mac.plist` holds only what Electron's V8 needs under the
-hardened runtime: JIT and unsigned executable memory. Since 0.2.0 it no longer
+hardened runtime (JIT and unsigned executable memory) and the camera and
+microphone for Taifa Meet calls (docs/MEET_CALLS.md). Since 0.2.0 it no longer
 carries `allow-dyld-environment-variables` (DYLD_INSERT_LIBRARIES could load
 foreign code into the signed app) or `disable-library-validation` (every
 framework in the bundle is signed with our own identity and there are no

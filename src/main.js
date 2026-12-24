@@ -22,6 +22,7 @@ const {
   BrowserWindow,
   WebContentsView,
   clipboard,
+  desktopCapturer,
   Menu,
   Tray,
   ipcMain,
@@ -33,6 +34,7 @@ const {
   screen,
   session,
   shell,
+  systemPreferences,
 } = require('electron');
 
 const LAUNCHED_AT = Date.now();
@@ -51,8 +53,8 @@ if (app.isPackaged) {
   }
 }
 
-const { APP_ORIGIN, APP_URL, THEME_BG, THEME_COOKIE } = require('./config');
-const { harden, installSessionHandlers, openExternally, setAppWindowOpener } = require('./security');
+const { APP_ORIGIN, APP_URL, MEET_ORIGIN, MEET_SIGN_IN_ORIGIN, THEME_BG, THEME_COOKIE } = require('./config');
+const { harden, installSessionHandlers, openExternally, openLink, setAppWindowOpener, setCallOpener, setNavPolicy } = require('./security');
 const { installBundle, uninstallBundle, bundleInfo } = require('./bundle');
 const { mailtoToRoute } = require('./mailto');
 const { ONE_SCHEME, OneDesktopMail, OneDesktopFlow } = require('./one-native');
@@ -80,6 +82,8 @@ const { linkStatusParts } = require('./link-status');
 const { createFinder } = require('./find');
 const { MESSAGE_SIZE, isConversationRoute, messageWindowCss, shouldCloseOnNavigate, messageTitle, placeMessageWindow, FOLLOW_JS, FOLLOW_CHECK_JS } = require('./message-window');
 const prefs = require('./prefs');
+const { createMeetCalls } = require('./meet-calls');
+const { createScreenPicker } = require('./screen-picker');
 
 const PARTITION = 'persist:taifamail';
 
@@ -507,10 +511,36 @@ function syncMessageTitle(w) {
   w.webContents.executeJavaScript(SUBJECT_JS, true).then((s) => { if (!w.isDestroyed() && s) w.setTitle(messageTitle(s)); }).catch(() => {});
 }
 
+// The call window (meet-calls.js): Taifa Meet links open there, not in the
+// browser, whichever window they were pressed in.
+let meetCalls = null;
+function createCalls() {
+  const picker = createScreenPicker({ BrowserWindow, ipcMain, uiUrl, preload: path.join(__dirname, 'preload.js'), setNavPolicy, background: () => THEME_BG[currentTheme] });
+  meetCalls = createMeetCalls({
+    BrowserWindow, session, dialog, desktopCapturer, systemPreferences, setNavPolicy, openExternally, picker,
+    platform: process.platform,
+    wayland: process.platform === 'linux' && (process.env.XDG_SESSION_TYPE === 'wayland' || !!process.env.WAYLAND_DISPLAY),
+    // Development runs can show the app's own picker on a Mac that has a system one.
+    useSystemPicker: app.isPackaged || process.env.TAIFA_MEET_PICKER !== 'app',
+    meetOrigin: MEET_ORIGIN,
+    signInOrigin: MEET_SIGN_IN_ORIGIN,
+    // Only ever one of the fixed settings pages in media-access.js.
+    openSettings: (url) => { shell.openExternal(url).catch(() => {}); },
+    background: () => THEME_BG[currentTheme],
+    icon: process.platform === 'linux' ? brandingPath('icon.png') : undefined,
+    spellcheck: () => prefs.get('spellcheck') !== false,
+  });
+  setCallOpener((url) => meetCalls.open(url));
+}
+
 // The webmail window an action applies to: the focused one, else the primary.
+// None while the call window is in front: a mail shortcut pressed in a call
+// (Cmd+Delete in its chat) must not act on the message behind it.
 function targetWindow() {
   const f = BrowserWindow.getFocusedWindow();
   if (isMailWindow(f)) return f;
+  const call = meetCalls && meetCalls.getWindow();
+  if (f && call && (f === call || f.getParentWindow() === call)) return null;
   return win && !win.isDestroyed() ? win : null;
 }
 
@@ -1800,7 +1830,7 @@ async function showContextMenu(w, params) {
       case 'replace-misspelling': wc.replaceMisspelling(String(arg)); break;
       case 'add-to-dictionary': wc.session.addWordToSpellCheckerDictionary(String(arg)); break;
       case 'look-up': if (process.platform === 'darwin') wc.showDefinitionForSelection(); break;
-      case 'open-link': openExternally(String(arg)); break;
+      case 'open-link': openLink(String(arg)); break;
       case 'copy-link': clipboard.writeText(String(arg)); break;
       case 'compose-to': {
         const route = mailtoToRoute(String(arg));
@@ -1879,7 +1909,7 @@ function startDeferred() {
   deferredStarted = true;
   createTray();
   watchConnection();
-  initUpdater({ onState: updateStatusLabel });
+  initUpdater({ onState: updateStatusLabel, beforeRestart: () => meetCalls.leaveForQuit() });
 }
 
 // ---------------------------------------------------------------------------
@@ -1973,6 +2003,7 @@ app.whenReady().then(async () => {
   applyTheme(await readThemePreference(ses));
   refreshMenu();
   setAppWindowOpener((route) => openMailWindow(route));
+  createCalls();
   createWindow();
   registerAboutIpc();
   if (SMOKE_ABOUT) smokeAbout();
@@ -2045,12 +2076,14 @@ app.whenReady().then(async () => {
   // Development runs only (never a packaged build): a handle for driving the
   // app from the Node inspector in manual and automated UI checks.
   if (!app.isPackaged) {
-    global.__taifaDev = { runMenuAction, pageAction, pageStates, mailWindows, openMailWindow, openRoute, notifier, notifyState, connectionState, connectionInfo, serverHealth, printConversation: (data) => printConversation({ BrowserWindow, session, app }, data, { toPdf: true }), getWin: () => win, finder, considerFallback, getInboxBaseline: () => inboxBaseline };
+    global.__taifaDev = { runMenuAction, pageAction, pageStates, mailWindows, openMailWindow, openRoute, notifier, notifyState, connectionState, connectionInfo, serverHealth, printConversation: (data) => printConversation({ BrowserWindow, session, app }, data, { toPdf: true }), getWin: () => win, meetCalls, finder, considerFallback, getInboxBaseline: () => inboxBaseline };
   }
   // macOS: clicking a notification banner activates the app. If the window is
-  // hidden or minimised at that moment, bring it back.
+  // hidden or minimised at that moment, bring it back. Not when the click was on
+  // the call window: mail would jump in front of the call.
   if (process.platform === 'darwin') {
     app.on('did-become-active', () => {
+      if (meetCalls.isVisible()) return;
       if (win && !win.isDestroyed() && (!win.isVisible() || win.isMinimized()) && !isQuitting) showWindow();
     });
   }
@@ -2059,6 +2092,14 @@ app.whenReady().then(async () => {
 // Deliberately a no-op: closing the last window hides to tray, it does not quit.
 app.on('window-all-closed', () => {});
 
-app.on('before-quit', () => {
+app.on('before-quit', (e) => {
   isQuitting = true;
+  if (!meetCalls || !meetCalls.isOpen()) return;
+  // A running call asks first. Staying cancels the quit, and closing the mail
+  // window hides it to the tray again.
+  e.preventDefault();
+  meetCalls.leaveForQuit().then((ok) => {
+    if (ok) app.quit();
+    else isQuitting = false;
+  });
 });
