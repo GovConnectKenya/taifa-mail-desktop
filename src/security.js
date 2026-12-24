@@ -18,23 +18,69 @@ function setAppWindowOpener(fn) {
   openAppWindow = typeof fn === 'function' ? fn : null;
 }
 
+// Set by main.js: takes a Taifa Meet link into the call window (meet-calls.js)
+// and answers true, or answers false for any other link.
+let openCall = null;
+function setCallOpener(fn) {
+  openCall = typeof fn === 'function' ? fn : null;
+}
+
+// A link the user pressed: a Meet link opens in the call window, everything
+// else goes to the browser.
+function openLink(url) {
+  if (openCall && openCall(url)) return;
+  openExternally(url);
+}
+
+// The call window and the screen picker follow their own navigation rules, not
+// the mail window's: { allowMain(url), allowFrame(url), onLink(url) }. Looked up
+// when a page navigates, because harden() runs before the window's owner can
+// name its policy. A WebContents with no policy gets the mail rules.
+const navPolicies = new WeakMap();
+function setNavPolicy(wc, policy) {
+  navPolicies.set(wc, policy);
+}
+
 // ---------- per-WebContents hardening ----------
 function harden(wc) {
   // A same-origin navigation keeps our preload, so anything leaving the webmail
   // origin must never load in this window: it would inherit the bridge. Send it
   // to the real browser instead, where it gets an address bar and no preload.
   const guardNav = (e, url) => {
+    const policy = navPolicies.get(wc);
+    if (policy) {
+      // A redirect inside a frame reports here too.
+      if (e.isMainFrame === false) {
+        if (!policy.allowFrame(url)) e.preventDefault();
+        return;
+      }
+      if (policy.allowMain(url)) return;
+      e.preventDefault();
+      policy.onLink(url);
+      return;
+    }
     if (isAllowedNav(url)) return;
     e.preventDefault();
-    openExternally(url);
+    openLink(url);
   };
   wc.on('will-navigate', guardNav);
+  // Frames, only where a policy asks for it. A refused frame opens nothing in
+  // the browser: nobody pressed it.
+  wc.on('will-frame-navigate', (e) => {
+    const policy = navPolicies.get(wc);
+    if (policy && !e.isMainFrame && !policy.allowFrame(e.url)) e.preventDefault();
+  });
   // will-redirect matters as much as will-navigate, and is easy to forget: a 302
   // to an off-origin host does not fire will-navigate, so guarding only the
   // latter leaves the door open to any redirector.
   wc.on('will-redirect', guardNav);
 
   wc.setWindowOpenHandler(({ url, disposition }) => {
+    const policy = navPolicies.get(wc);
+    if (policy) {
+      policy.onLink(url);
+      return { action: 'deny' };
+    }
     // One exception, and it never returns 'allow' either: the webmail's own
     // "Open in new window" (a script window.open with window features, so
     // disposition 'new-window') on a conversation route of the webmail origin.
@@ -46,7 +92,7 @@ function harden(wc) {
       openAppWindow(route);
       return { action: 'deny' };
     }
-    openExternally(url);
+    openLink(url);
     // ALWAYS deny. Never 'allow', under any circumstance.
     //
     // This handler sits on a path an attacker controls by merely sending our
@@ -114,4 +160,4 @@ function installSessionHandlers(ses, notify) {
   ses.setDevicePermissionHandler(() => false);
 }
 
-module.exports = { harden, installSessionHandlers, openExternally, setAppWindowOpener };
+module.exports = { harden, installSessionHandlers, openExternally, openLink, setAppWindowOpener, setCallOpener, setNavPolicy };

@@ -69,6 +69,10 @@
       "icon": "assets/branding/icon.icns",
       "hardenedRuntime": true,
       "gatekeeperAssess": false,
+      "extendInfo": {
+        "NSCameraUsageDescription": "Taifa Mail uses the camera in Taifa Meet calls, when you turn it on.",
+        "NSMicrophoneUsageDescription": "Taifa Mail uses the microphone in Taifa Meet calls, when you turn it on."
+      },
       "entitlements": "build/entitlements.mac.plist",
       "entitlementsInherit": "build/entitlements.mac.plist",
       "notarize": {

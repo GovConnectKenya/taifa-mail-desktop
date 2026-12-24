@@ -11,6 +11,10 @@
 // enforces it.
 
 const DEFAULT_APP_ORIGIN = 'https://mail.govconnect.ke';
+// Taifa Meet, for the call window (meet-calls.js), and the only other host that
+// window may show: Taifa One's sign-in page, where Meet sends a signed-out person.
+const DEFAULT_MEET_ORIGIN = 'https://meet.taifa.go.ke';
+const MEET_SIGN_IN_ORIGIN = 'https://accounts.taifa.go.ke';
 const LOOPBACK_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]']);
 
 // TAIFA_APP_ORIGIN points a development run (npm run dev / npm start from a
@@ -27,13 +31,23 @@ const LOOPBACK_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]']);
 // blank with no message. A trailing slash is still accepted and normalised
 // away, because URL.origin never has one and every comparison below uses it.
 function resolveAppOrigin(raw, { packaged = false } = {}) {
+  return resolveOrigin(raw, { name: 'TAIFA_APP_ORIGIN', fallback: DEFAULT_APP_ORIGIN, packaged });
+}
+
+// TAIFA_MEET_ORIGIN does the same for the call window, under the same rules: it
+// decides who may use the camera, so a packaged app ignores it.
+function resolveMeetOrigin(raw, { packaged = false } = {}) {
+  return resolveOrigin(raw, { name: 'TAIFA_MEET_ORIGIN', fallback: DEFAULT_MEET_ORIGIN, packaged });
+}
+
+function resolveOrigin(raw, { name, fallback, packaged }) {
   if (raw === undefined || raw === null || String(raw).trim() === '') {
-    return { origin: DEFAULT_APP_ORIGIN, warning: null };
+    return { origin: fallback, warning: null };
   }
   if (packaged) {
     return {
-      origin: DEFAULT_APP_ORIGIN,
-      warning: `TAIFA_APP_ORIGIN is ignored in packaged builds; using ${DEFAULT_APP_ORIGIN}.`,
+      origin: fallback,
+      warning: `${name} is ignored in packaged builds; using ${fallback}.`,
     };
   }
   const value = String(raw).trim();
@@ -42,17 +56,17 @@ function resolveAppOrigin(raw, { packaged = false } = {}) {
   try {
     url = new URL(value.replace(/\/+$/, ''));
   } catch (_) {
-    throw new Error(`TAIFA_APP_ORIGIN is not a valid URL: "${value}". ${examples}`);
+    throw new Error(`${name} is not a valid URL: "${value}". ${examples}`);
   }
   const loopback = LOOPBACK_HOSTS.has(url.hostname);
   if (url.protocol !== 'https:' && !(url.protocol === 'http:' && loopback)) {
-    throw new Error(`TAIFA_APP_ORIGIN must use https (or http on localhost, 127.0.0.1 or [::1]): "${value}". ${examples}`);
+    throw new Error(`${name} must use https (or http on localhost, 127.0.0.1 or [::1]): "${value}". ${examples}`);
   }
   if (url.username || url.password) {
-    throw new Error(`TAIFA_APP_ORIGIN must not contain credentials: "${value}".`);
+    throw new Error(`${name} must not contain credentials: "${value}".`);
   }
   if (url.pathname !== '/' || url.search || url.hash) {
-    throw new Error(`TAIFA_APP_ORIGIN must be an origin with no path, query or fragment: "${value}". ${examples}`);
+    throw new Error(`${name} must be an origin with no path, query or fragment: "${value}". ${examples}`);
   }
   return { origin: url.origin, warning: null };
 }
@@ -69,9 +83,9 @@ function isPackagedApp() {
   }
 }
 
-function loadAppOrigin() {
+function loadOrigin(resolve, raw) {
   try {
-    const { origin, warning } = resolveAppOrigin(process.env.TAIFA_APP_ORIGIN, { packaged: isPackagedApp() });
+    const { origin, warning } = resolve(raw, { packaged: isPackagedApp() });
     if (warning) console.warn(warning);
     return origin;
   } catch (err) {
@@ -80,7 +94,8 @@ function loadAppOrigin() {
   }
 }
 
-const APP_ORIGIN = loadAppOrigin();
+const APP_ORIGIN = loadOrigin(resolveAppOrigin, process.env.TAIFA_APP_ORIGIN);
+const MEET_ORIGIN = loadOrigin(resolveMeetOrigin, process.env.TAIFA_MEET_ORIGIN);
 const APP_URL = APP_ORIGIN + '/';
 
 // The mailbox host only, deliberately NOT the apex govconnect.ke.
@@ -98,6 +113,10 @@ const ALLOWED_NAV_ORIGINS = new Set([APP_ORIGIN]);
 // Deny-by-default allowlist. Anything absent is denied, which means a permission
 // Chromium adds in a future Electron bump is denied on arrival instead of being
 // inherited silently. Keep this list to what the webmail actually uses.
+//
+// Never add 'media' or 'display-capture' here: this list is for mail pages, and
+// a mail page or a message must not reach the camera, the microphone or the
+// screen. The call window has its own session and its own rules (meet-policy.js).
 const ALLOWED_PERMISSIONS = new Set([
   'notifications',
   'clipboard-sanitized-write',
@@ -162,6 +181,9 @@ module.exports = {
   APP_ORIGIN,
   APP_URL,
   DEFAULT_APP_ORIGIN,
+  DEFAULT_MEET_ORIGIN,
+  MEET_ORIGIN,
+  MEET_SIGN_IN_ORIGIN,
   ALLOWED_NAV_ORIGINS,
   ALLOWED_PERMISSIONS,
   THEME_BG,
@@ -170,4 +192,5 @@ module.exports = {
   isBackendPath,
   isExternallyOpenable,
   resolveAppOrigin,
+  resolveMeetOrigin,
 };
